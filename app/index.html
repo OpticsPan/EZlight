@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; worker-src 'self' blob:; object-src 'none'; connect-src 'none'; base-uri 'none'">
+<title>EZLight</title><link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<header>
+ <div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 12L22 3L32 23L12 33Z" fill="#2467e8"/><path d="M14 8Q6 20 19 29Q25 17 14 8Z" fill="#84f3f4"/><path d="M1 14H15L34 21L15 23H1M1 18L34 21" fill="none" stroke="#fff" stroke-width="1.6"/></svg><b>EZLight</b></div>
+ <div class="topTitle"><input id="title" aria-label="工程名称" maxlength="80" title="修改工程名称"><small id="dirty"></small></div>
+ <div class="topbuttons">
+ <button id="new" title="新建工程  Ctrl+N">新建</button><button id="open" title="打开工程  Ctrl+O">打开</button><button id="save" title="保存工程  Ctrl+S">保存</button><button id="as" title="另存为  Ctrl+Shift+S">另存为</button><i></i>
+ <button id="examples">示例库</button><button id="undo" title="撤销  Ctrl+Z"></button><button id="redo" title="重做  Ctrl+Y"></button><button id="help" title="使用指南  F1"></button>
+ </div>
+</header>
+<nav>
+ <div id="parts"></div>
+ <div class="runset"><button id="settings" title="追迹设置"></button><select id="count" aria-label="追迹条数"></select><button id="run" class="primary" title="执行追迹  F5">开始追迹</button></div>
+</nav>
+<main>
+ <aside id="editor">
+  <div class="section"><h2>场景模型</h2><span class="muted" id="num"></span><span class="sp"></span><button id="duplicate" title="复制并偏移"></button><button id="delete" title="删除所选元件"></button></div>
+  <div id="tree"></div>
+  <div class="section dividing"><h2>元件属性</h2><span class="sp"></span><button id="sweep" class="textbtn">参数扫描</button></div>
+  <div id="inspector"></div>
+  <div class="editorBottom"><label><input type="checkbox" id="auto" checked> 修改后自动追迹</label><span class="muted">mm · ° · lm</span></div>
+ </aside>
+ <section class="center">
+  <div id="viewport">
+   <div class="viewbar"><div id="views" class="seg dark"><button data-view="iso" class="active">3D</button><button data-view="yz">YZ</button><button data-view="xz">XZ</button><button data-view="xy">XY</button></div>
+    <span class="sp"></span><button id="rays" title="光线" class="lit">光线</button><button id="grid" title="网格" class="lit"></button><button id="labels" title="名称标签" class="lit"></button><button id="heat" title="接收面投影" class="lit"></button><button id="fit" title="适应窗口"></button><button id="shot" title="导出光路图 PNG"></button>
+   </div>
+   <canvas id="view"></canvas>
+   <div id="viewhint">拖动旋转　滚轮缩放　右键平移</div>
+  </div>
+  <div class="lower"><div class="section"><h2>光通量收支</h2><span id="balance"></span><span class="sp"></span><button id="stats" class="textbtn">追迹明细</button></div><div id="budget"></div></div>
+ </section>
+ <aside id="analysis">
+  <div class="section"><h2>接收面分析</h2><span class="sp"></span><button id="png" title="导出当前图 PNG">PNG</button><button id="csv" title="导出照度矩阵 CSV">CSV</button></div>
+  <div class="analysisBody">
+   <select id="detector" aria-label="接收器"></select>
+   <div class="seg tabs" id="tabs"><button data-tab="map" class="active">照度图</button><button data-tab="cut">中心截线</button><button data-tab="enc">包围能量</button><button data-tab="angle">配光</button></div>
+   <div class="plotbox"><canvas id="plot"></canvas></div>
+   <div id="scale"><select id="palette" aria-label="配色"><option value="solar">光谱色</option><option value="fire">热力色</option><option value="gray">灰度</option></select><select id="curve" aria-label="显示映射"><option value="sqrt">平方根色阶</option><option value="linear">线性色阶</option></select></div>
+   <div id="readout">移动鼠标读取网格照度</div>
+   <div id="roi" hidden></div>
+   <div class="info" id="info"></div>
+  </div>
+ </aside>
+</main>
+<footer><span id="signal"></span><span id="status">正在准备工作区</span><span class="sp"></span><span id="summary"></span><i></i><span>EZLight 1.0</span></footer>
+<div id="progress"></div>
+<dialog id="dialog"><div id="dhead"><h2></h2><button id="dismiss" aria-label="关闭">×</button></div><div id="dbody"></div><div id="dfoot"></div></dialog>
+<input type="file" id="import" accept=".ezl,.json" hidden>
+<div id="toast" hidden></div>
+<script src="models.js"></script><script src="engine.js"></script><script src="trace.js"></script><script src="plot.js"></script><script src="analysis.js"></script><script src="ui.js"></script>
+</body></html>

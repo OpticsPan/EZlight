@@ -1,0 +1,508 @@
+{
+  "name": "EZLight",
+  "version": "1.0.0",
+  "runtime": "Windows x64, .NET Framework 4.8, WebView2",
+  "model_validation": "analytic and statistical checks, no commercial engine used at runtime",
+  "native": [
+    "EZLight native test",
+    "{\"cmd\":\"boot\"}",
+    "{\"cmd\":\"ready\",\"name\":\"LED 准直与光斑分析\",\"total\":200000,\"received\":109.41600000000035,\"error\":-4.201083925181592e-12,\"invalid\":0,\"display\":96,\"hits\":182360}",
+    "{\"cmd\":\"ready\",\"name\":\"LED 准直与光斑分析\",\"total\":200000,\"received\":218.8320000000007,\"error\":-8.402167850363185e-12,\"invalid\":0,\"display\":96,\"hits\":182360}",
+    "{\"cmd\":\"accept\"}",
+    "{\"cmd\":\"ready\",\"name\":\"LED 准直与光斑分析\",\"total\":200000,\"received\":109.41600000000035,\"error\":-4.201083925181592e-12,\"invalid\":0,\"display\":96,\"hits\":182360}",
+    "PASS native roundtrip + power x2 + CSV and PNG"
+  ],
+  "interface": {
+    "report": [
+      "worker startup and first trace",
+      "layout at 6 resolutions",
+      "example LED 准直与光斑分析",
+      "ROI drag and cropped CSV",
+      "example 复眼阵列匀光",
+      "example 反射折转光路",
+      "example 矩形全反射导光棒",
+      "example 朗伯点源基准",
+      "example 光阑与扩散片",
+      "example 平凸透镜聚焦",
+      "example 抛物面反射准直",
+      "example 朗伯配光测量",
+      "analysis views, angular CSV, PNG",
+      "scan and apply point",
+      "undo and redo",
+      "add/remove ten component types and duplicate",
+      "source disabled and restored",
+      "settings, orientation, orbit, zoom and overlays",
+      "save/new/reopen",
+      "cancel trace",
+      "zero JS, layout and navigation errors"
+    ],
+    "errors": []
+  },
+  "optics": {
+    "tests": [
+      {
+        "name": "平行点束整体通量",
+        "value": 99.9999999999986,
+        "target": 100,
+        "limit": 1e-09,
+        "unit": "lm",
+        "error": 1.4068746168049984e-12
+      },
+      {
+        "name": "接收器平均照度",
+        "value": 249999.9999999965,
+        "target": 250000,
+        "limit": 1e-06,
+        "unit": "lx",
+        "error": 3.4924596548080444e-09
+      },
+      {
+        "name": "中心网格照度",
+        "value": 110249999.99999847,
+        "target": 110250000,
+        "limit": 0.0001,
+        "unit": "lx",
+        "error": 1.5348196029663086e-06
+      },
+      {
+        "name": "法向单界面菲涅耳反射率",
+        "value": 0.04000000000000001,
+        "target": 0.04,
+        "limit": 1e-14,
+        "unit": "",
+        "error": 6.938893903907228e-18
+      },
+      {
+        "name": "斯涅尔定律 5°",
+        "value": 3.3309802044526537,
+        "target": 3.330980204452654,
+        "limit": 1e-10,
+        "unit": "°",
+        "error": 4.440892098500626e-16
+      },
+      {
+        "name": "斯涅尔定律 30°",
+        "value": 19.47122063449069,
+        "target": 19.47122063449069,
+        "limit": 1e-10,
+        "unit": "°",
+        "error": 0
+      },
+      {
+        "name": "斯涅尔定律 55°",
+        "value": 33.09995908918574,
+        "target": 33.09995908918574,
+        "limit": 1e-10,
+        "unit": "°",
+        "error": 0
+      },
+      {
+        "name": "斯涅尔定律 82°",
+        "value": 41.313503845690335,
+        "target": 41.313503845690335,
+        "limit": 1e-10,
+        "unit": "°",
+        "error": 0
+      },
+      {
+        "name": "玻璃至空气 45° 全反射",
+        "value": 1,
+        "target": 1,
+        "limit": 0,
+        "unit": "",
+        "error": 0
+      },
+      {
+        "name": "平板 Beer–Lambert 衰减",
+        "value": 30.119421191217075,
+        "target": 30.11942119122021,
+        "limit": 1e-08,
+        "unit": "lm",
+        "error": 3.133493464702042e-12
+      },
+      {
+        "name": "平行玻璃板含多次内反射",
+        "value": 92.34833333279774,
+        "target": 92.3076923076923,
+        "limit": 0.18,
+        "unit": "lm",
+        "error": 0.04064102510542966
+      },
+      {
+        "name": "斜入射平板光线截距",
+        "value": 28.863681885210557,
+        "target": 28.863681885210568,
+        "limit": 1e-08,
+        "unit": "mm",
+        "error": 1.0658141036401503e-14
+      },
+      {
+        "name": "45° 折转镜效率",
+        "value": 0.969999999999995,
+        "target": 0.97,
+        "limit": 1e-11,
+        "unit": "",
+        "error": 4.9960036108132044e-15
+      },
+      {
+        "name": "抛物面焦点出射通量",
+        "value": 94.99999999999932,
+        "target": 95,
+        "limit": 1e-08,
+        "unit": "lm",
+        "error": 6.821210263296962e-13
+      },
+      {
+        "name": "抛物面轴向准直",
+        "value": 94.99999999996372,
+        "target": 95,
+        "limit": 1e-07,
+        "unit": "lm",
+        "error": 3.6280312087910715e-11
+      },
+      {
+        "name": "球面交点矢高",
+        "value": 10.606123086601862,
+        "target": 10.606123086601862,
+        "limit": 1e-10,
+        "unit": "mm",
+        "error": 0
+      },
+      {
+        "name": "微透镜阵列非中心单元求交",
+        "value": 10.010843131124382,
+        "target": 10.010843131124382,
+        "limit": 1e-10,
+        "unit": "mm",
+        "error": 0
+      },
+      {
+        "name": "1500 条斜光线阵列求交与独立二分解的最大差",
+        "value": 2.831068712794149e-15,
+        "target": 0,
+        "limit": 2e-10,
+        "unit": "mm",
+        "error": 2.831068712794149e-15
+      },
+      {
+        "name": "均匀圆光束过圆孔",
+        "value": 25.0669999999984,
+        "target": 25,
+        "limit": 0.4,
+        "unit": "lm",
+        "error": 0.06699999999840145
+      },
+      {
+        "name": "朗伯点源平行正方形解析积分",
+        "value": 55.39330000000039,
+        "target": 55.412642397957185,
+        "limit": 0.15,
+        "unit": "lm",
+        "error": 0.019342397956798152
+      },
+      {
+        "name": "朗伯配光 5° 环带归一化 L2 误差",
+        "value": 0.0032429835941207535,
+        "target": 0,
+        "limit": 0.018,
+        "unit": "",
+        "error": 0.0032429835941207535
+      },
+      {
+        "name": "非序列最近接收面优先",
+        "value": 99.99999999999724,
+        "target": 100,
+        "limit": 1e-08,
+        "unit": "lm",
+        "error": 2.7569058147491887e-12
+      },
+      {
+        "name": "后方接收器遮挡",
+        "value": 0,
+        "target": 0,
+        "limit": 0,
+        "unit": "lm",
+        "error": 0
+      },
+      {
+        "name": "双光源总通量",
+        "value": 149.99999999997115,
+        "target": 150,
+        "limit": 1e-07,
+        "unit": "lm",
+        "error": 2.8848035071860068e-11
+      },
+      {
+        "name": "双光源权重质心",
+        "value": 0.9993000000001394,
+        "target": 1,
+        "limit": 0.05,
+        "unit": "mm",
+        "error": 0.0006999999998605899
+      },
+      {
+        "name": "固定种子与视图数量独立",
+        "value": 1,
+        "target": 1,
+        "limit": 0,
+        "unit": "",
+        "error": 0
+      },
+      {
+        "name": "参数扫描反射率",
+        "value": 1.3100631690576847e-14,
+        "target": 0,
+        "limit": 1e-10,
+        "unit": "",
+        "error": 1.3100631690576847e-14
+      },
+      {
+        "name": "无效几何拒绝",
+        "value": 1,
+        "target": 1,
+        "limit": 0,
+        "unit": "",
+        "error": 0
+      },
+      {
+        "name": "光源置于实体内部时阻止追迹",
+        "value": 1,
+        "target": 1,
+        "limit": 0,
+        "unit": "",
+        "error": 0
+      },
+      {
+        "name": "框选区域去除暗边均匀度",
+        "value": 1,
+        "target": 1,
+        "limit": 1e-12,
+        "unit": "",
+        "error": 0
+      },
+      {
+        "name": "框选区域照度",
+        "value": 1000000,
+        "target": 1000000,
+        "limit": 1e-08,
+        "unit": "lx",
+        "error": 0
+      }
+    ],
+    "convergence": [
+      {
+        "N": 5000,
+        "actual_lm": 55.1600000000008,
+        "reference_lm": 55.412642397957185,
+        "relative_error": -0.00455929165301272
+      },
+      {
+        "N": 50000,
+        "actual_lm": 55.11000000000021,
+        "reference_lm": 55.412642397957185,
+        "relative_error": -0.005461612817224681
+      },
+      {
+        "N": 500000,
+        "actual_lm": 55.29239999999999,
+        "reference_lm": 55.412642397957185,
+        "relative_error": -0.0021699452102221795
+      },
+      {
+        "N": 2000000,
+        "actual_lm": 55.39330000000039,
+        "reference_lm": 55.412642397957185,
+        "relative_error": -0.0003490611008565292
+      }
+    ],
+    "examples": [
+      {
+        "name": "LED 准直与光斑分析",
+        "N": 200000,
+        "power_lm": 120,
+        "received_lm": 109.41600000000035,
+        "efficiency": 0.9118000000000029,
+        "absorption": 0,
+        "escaped": 10.584000000003849,
+        "cut": 0,
+        "invalid": 0,
+        "residual": -4.201083925181592e-12,
+        "average_lx": 62027.210884353946,
+        "peak_lx": 610406.8027210855,
+        "rms_mm": 6.915026864142957,
+        "ms": 169
+      },
+      {
+        "name": "复眼阵列匀光",
+        "N": 300000,
+        "power_lm": 40,
+        "received_lm": 31.499333333333542,
+        "efficiency": 0.7874833333333385,
+        "absorption": 0,
+        "escaped": 8.496800000002413,
+        "cut": 0.003866666666666668,
+        "invalid": 0,
+        "residual": -2.621441692191029e-12,
+        "average_lx": 139997.03703703798,
+        "peak_lx": 502748.44444444234,
+        "rms_mm": 3.5956604414819036,
+        "ms": 1201
+      },
+      {
+        "name": "反射折转光路",
+        "N": 200000,
+        "power_lm": 60,
+        "received_lm": 58.19999999999971,
+        "efficiency": 0.9699999999999952,
+        "absorption": 1.799999999995016,
+        "escaped": 0,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 5.2724491439448684e-12,
+        "average_lx": 25260.41666666654,
+        "peak_lx": 66359.36718749991,
+        "rms_mm": 13.32490990396238,
+        "ms": 87
+      },
+      {
+        "name": "矩形全反射导光棒",
+        "N": 200000,
+        "power_lm": 80,
+        "received_lm": 71.28881402544035,
+        "efficiency": 0.8911101753180043,
+        "absorption": 2.174272819269118,
+        "escaped": 6.536913155289989,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 5.471179065352771e-13,
+        "average_lx": 197475.93912864363,
+        "peak_lx": 629806.0712892924,
+        "rms_mm": 5.1447585787964485,
+        "ms": 454
+      },
+      {
+        "name": "朗伯点源基准",
+        "N": 500000,
+        "power_lm": 100,
+        "received_lm": 55.29239999999999,
+        "efficiency": 0.5529239999999999,
+        "absorption": 0,
+        "escaped": 44.707599999922486,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 7.752731789878453e-11,
+        "average_lx": 1382.3099999999997,
+        "peak_lx": 3498.3449999999866,
+        "rms_mm": 68.4498624243042,
+        "ms": 90
+      },
+      {
+        "name": "光阑与扩散片",
+        "N": 200000,
+        "power_lm": 100,
+        "received_lm": 46.41860000000005,
+        "efficiency": 0.4641860000000005,
+        "absorption": 53.5813999999669,
+        "escaped": 0,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 3.305444806755986e-11,
+        "average_lx": 12894.05555555557,
+        "peak_lx": 69461.15000000018,
+        "rms_mm": 12.680423104135786,
+        "ms": 169
+      },
+      {
+        "name": "平凸透镜聚焦",
+        "N": 200000,
+        "power_lm": 10,
+        "received_lm": 9.182749999999743,
+        "efficiency": 0.9182749999999743,
+        "absorption": 0,
+        "escaped": 0.8172499999999182,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 3.389510894180603e-13,
+        "average_lx": 749612.2448979382,
+        "peak_lx": 79562167.3469344,
+        "rms_mm": 0.1783957383988478,
+        "ms": 295
+      },
+      {
+        "name": "抛物面反射准直",
+        "N": 200000,
+        "power_lm": 100,
+        "received_lm": 95.0000000000003,
+        "efficiency": 0.950000000000003,
+        "absorption": 4.999999999991682,
+        "escaped": 0,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 8.01936295147243e-12,
+        "average_lx": 28240.190249702824,
+        "peak_lx": 159724.25683709953,
+        "rms_mm": 12.885056374130238,
+        "ms": 175
+      },
+      {
+        "name": "朗伯配光测量",
+        "N": 500000,
+        "power_lm": 150,
+        "received_lm": 149.9999999999987,
+        "efficiency": 0.9999999999999912,
+        "absorption": 0,
+        "escaped": 0,
+        "cut": 0,
+        "invalid": 0,
+        "residual": 1.3073986337985843e-12,
+        "average_lx": 266.66666666666436,
+        "peak_lx": 5282.757866666668,
+        "rms_mm": 137.8732530504574,
+        "ms": 172
+      }
+    ]
+  },
+  "lt_reference": {
+    "version": "9.0.0.1",
+    "method": "REA static architecture and interoperability references only",
+    "evidence_ids": [
+      "ev_abd1632ffd4fb7306d2ed5c31270aadcbcca84bccfcfc0c4c9bb233c389fa52e",
+      "ev_35f29b02750678dc9c94f108bc5d19cf59d67a030cf7fcdbc00aa390c0b30085",
+      "ev_488bfe9aeedd25f0198efcc1e70c04f93f9e1eab2b0d93734a1b3d4ac3fd2cda",
+      "ev_068cd271ba0552489c187877d76760be3ea1bf38ff4417abefa73fbcd78adfd5",
+      "ev_29ac2d76253faaebb1ef6cd8c29e808c55f26a2a2a77b7ee1b8554d0564f7393"
+    ]
+  },
+  "files": {
+    "app/analysis.js": "83080b1926fb5eacc7961a9ec8a06f126dea9bf4e7cd50148c8b16c4d32dd682",
+    "app/engine.js": "6e506f0e802ea8dbe1e7e11d8a8ba6d37c4fcc6ccbc9812701bd38a052ae2c4d",
+    "app/index.html": "f44a200fa81107d920b86eb6d2723ef9f39a521116300f8361e2e13395e7173f",
+    "app/models.js": "c63166d7c65c10ace9e851e8da3e5cb3ad884f735725597c21d685f930b288e0",
+    "app/plot.js": "8b0343bb6578743f5121277410812f7c64b546a9093b1712d426f9e9d5387721",
+    "app/trace.js": "23742d1263f30cda73c433cd182aac69f8c43d69fa1a29761f2e411b72f88058",
+    "app/ui.css": "50f0e114a7bfbdb3821caffb50b9314ce784744cd1e4e3a535594be451df4942",
+    "app/ui.js": "6e4c6abd18a1c3758d74349c3c31a66dec99e9fd56cf1366a016edadbea27d5b",
+    "app/worker.js": "ff88389fd2885c240ceae9e852351d5985dcc73a84c2971f0c771c9c1560c6a6",
+    "src/app.ico": "112c9d9f76d9504c6ff69fbe463df8b4388179e327893f027584085781c10da3",
+    "src/build.ps1": "4a3dbaca63c7c10f676870b51c3447a498a529569b7340f95c6c60eab71a94d5",
+    "src/EZLight.cs": "5b3b7614a7b12af79393e6bd46f11d3663e9af77f9a3a293c99e084617d18abd",
+    "src/manifest.xml": "1c43393ab51ad1144e7b6ecec6bb4c6c7cc37678af0fe53d1c2abfa841c6c7e8",
+    "lib/LICENSE.txt": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+    "lib/Microsoft.Web.WebView2.Core.dll": "88a3b62f45225a811cdb85df6dfd95c2bff9a0e43e3b04f813b125eaca56cc9f",
+    "lib/Microsoft.Web.WebView2.WinForms.dll": "29fc954c3fde1749817d158f3dd5ebe9efd3b3ce9708d86092fb1e9f023a1cb0",
+    "lib/NOTICE.txt": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+    "lib/WebView2Loader.dll": "462b36fd1be6ca9f7563466a89e57c41ef4a4def3e0a84fa885d203aea4a3aaf",
+    "tests/interface.cjs": "4935fe048adc249afdb98e3e402548405d51ef5fef4328a5b7e35d14aba10648",
+    "tests/validate.cjs": "ae0bacd2f605fbb43596bbde2d2ce51920d805fbfb3b77f6e33177bff348db8a",
+    "examples/01 LED 准直与光斑分析.ezl": "80f8082fcb01781a43b6123ccf6e8ae10592598a0dd30f711dc92d693706efec",
+    "examples/02 复眼阵列匀光.ezl": "c7442fbe2616f064d29be0bd80d5ad1bc06f41d8941102b3ce8d0524a47faa7c",
+    "examples/03 反射折转光路.ezl": "bad4e3421a3993268662852ac3dc1300979284d1384088ae5596e72ab62e23a4",
+    "examples/04 矩形全反射导光棒.ezl": "e1adbd96ce90af2ccb8b3fca1f6146b409ddf76588bfe7ca27d380104e7ad8ca",
+    "examples/05 朗伯点源基准.ezl": "b0dd93273c236d98fe6192d3a90bd9b81f2571eeba329474af81d1c94abff43a",
+    "examples/06 光阑与扩散片.ezl": "044a7884bed100a87823565b969d740b4ccf435568ad4085da07837f8cef09a2",
+    "examples/07 平凸透镜聚焦.ezl": "638193a523f37f381c446ec7ebf5781a47ba6e4b11d5c1cdceea8fa5158f8555",
+    "examples/08 抛物面反射准直.ezl": "954c8e0ed8d6bf48d4a10f0ed30c2bdf646add24d994813a3074c540afe4a904",
+    "examples/09 朗伯配光测量.ezl": "ca77ab450038d118253ac0a40716886a69f76e38e3aaf76da45af2959aa2dc1e",
+    "EZLight.exe": "ce6d7dfea81c2f035adafea6ef26e86e1d0f2ecc556edab963d87ab8fc654720"
+  }
+}

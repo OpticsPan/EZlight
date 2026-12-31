@@ -1,0 +1,45 @@
+{
+  "format": "EZLight",
+  "version": 1,
+  "name": "朗伯配光测量",
+  "settings": {
+    "rays": 500000,
+    "seed": 7301,
+    "depth": 28,
+    "paths": 96
+  },
+  "objects": [
+    {
+      "type": "source",
+      "name": "轴向朗伯点源",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "shape": "point",
+      "pattern": "lambert",
+      "w": 2,
+      "h": 2,
+      "cone": 75,
+      "power": 150
+    },
+    {
+      "type": "screen",
+      "name": "大口径测量面",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 100,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 750,
+      "h": 750,
+      "nx": 101,
+      "ny": 101
+    }
+  ]
+}

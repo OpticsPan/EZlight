@@ -1,0 +1,8 @@
+EZLight native test
+{"cmd":"boot"}
+{"cmd":"accept"}
+{"cmd":"ready","name":"复眼阵列匀光","total":300000,"received":31.499333333333542,"error":-2.621441692191029e-12,"invalid":0,"display":112,"hits":236245}
+{"cmd":"ready","name":"复眼阵列匀光","total":300000,"received":62.998666666667084,"error":-5.242883384382058e-12,"invalid":0,"display":112,"hits":236245}
+{"cmd":"accept"}
+{"cmd":"ready","name":"复眼阵列匀光","total":300000,"received":31.499333333333542,"error":-2.621441692191029e-12,"invalid":0,"display":112,"hits":236245}
+PASS native roundtrip + power x2 + CSV and PNG

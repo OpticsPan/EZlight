@@ -1,0 +1,60 @@
+{
+  "format": "EZLight",
+  "version": 1,
+  "name": "抛物面反射准直",
+  "settings": {
+    "rays": 200000,
+    "seed": 7301,
+    "depth": 28,
+    "paths": 96
+  },
+  "objects": [
+    {
+      "type": "source",
+      "name": "焦点 LED",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rx": 0,
+      "ry": 180,
+      "rz": 0,
+      "shape": "disk",
+      "pattern": "lambert",
+      "w": 1,
+      "h": 2,
+      "cone": 72,
+      "power": 100
+    },
+    {
+      "type": "parabola",
+      "name": "抛物面反光杯",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": -15,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "d": 54,
+      "f": 15,
+      "k": 95,
+      "diffuse": 0
+    },
+    {
+      "type": "screen",
+      "name": "准直接收面",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 85,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 58,
+      "h": 58,
+      "nx": 61,
+      "ny": 61
+    }
+  ]
+}

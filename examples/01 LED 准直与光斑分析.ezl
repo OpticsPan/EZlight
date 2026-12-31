@@ -1,0 +1,64 @@
+{
+  "format": "EZLight",
+  "version": 1,
+  "name": "LED 准直与光斑分析",
+  "settings": {
+    "rays": 200000,
+    "seed": 7301,
+    "depth": 28,
+    "paths": 96
+  },
+  "objects": [
+    {
+      "type": "source",
+      "name": "圆形 LED",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "shape": "disk",
+      "pattern": "lambert",
+      "w": 2.4,
+      "h": 2,
+      "cone": 24,
+      "power": 120
+    },
+    {
+      "type": "lens",
+      "name": "双凸准直透镜",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 35,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "d": 40,
+      "r1": 38,
+      "r2": -38,
+      "t": 13,
+      "n": 1.517,
+      "loss": 0,
+      "fresnel": true,
+      "black": false
+    },
+    {
+      "type": "screen",
+      "name": "照度接收面",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 120,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 42,
+      "h": 42,
+      "nx": 71,
+      "ny": 71
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Runtime profiles, local designs and user exports
+/work/
+/projects/
+/exports/
+/node_modules/
+*.lnk
+*.user
+*.pdb
+.vs/
+Thumbs.db
+Desktop.ini

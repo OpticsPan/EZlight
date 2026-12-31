@@ -1,0 +1,45 @@
+{
+  "format": "EZLight",
+  "version": 1,
+  "name": "朗伯点源基准",
+  "settings": {
+    "rays": 500000,
+    "seed": 7301,
+    "depth": 28,
+    "paths": 100
+  },
+  "objects": [
+    {
+      "type": "source",
+      "name": "朗伯点光源",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "shape": "point",
+      "pattern": "lambert",
+      "w": 2,
+      "h": 2,
+      "cone": 90,
+      "power": 100
+    },
+    {
+      "type": "screen",
+      "name": "接收器",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 100,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 200,
+      "h": 200,
+      "nx": 51,
+      "ny": 51
+    }
+  ]
+}

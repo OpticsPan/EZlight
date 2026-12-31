@@ -1,0 +1,64 @@
+{
+  "format": "EZLight",
+  "version": 1,
+  "name": "平凸透镜聚焦",
+  "settings": {
+    "rays": 200000,
+    "seed": 7301,
+    "depth": 28,
+    "paths": 96
+  },
+  "objects": [
+    {
+      "type": "source",
+      "name": "平行圆光束",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "shape": "disk",
+      "pattern": "collimated",
+      "w": 24,
+      "h": 2,
+      "cone": 0,
+      "power": 10
+    },
+    {
+      "type": "lens",
+      "name": "平凸透镜",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 10,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "d": 27,
+      "r1": 34,
+      "r2": 0,
+      "t": 6,
+      "n": 1.5168,
+      "loss": 0,
+      "fresnel": true,
+      "black": false
+    },
+    {
+      "type": "screen",
+      "name": "近焦斑",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 75,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 3.5,
+      "h": 3.5,
+      "nx": 81,
+      "ny": 81
+    }
+  ]
+}

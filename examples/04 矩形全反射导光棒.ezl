@@ -1,0 +1,62 @@
+{
+  "format": "EZLight",
+  "version": 1,
+  "name": "矩形全反射导光棒",
+  "settings": {
+    "rays": 200000,
+    "seed": 7301,
+    "depth": 60,
+    "paths": 60
+  },
+  "objects": [
+    {
+      "type": "source",
+      "name": "面光源",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "shape": "rect",
+      "pattern": "lambert",
+      "w": 4,
+      "h": 4,
+      "cone": 52,
+      "power": 80
+    },
+    {
+      "type": "box",
+      "name": "PMMA 导光棒",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 2,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 12,
+      "h": 12,
+      "t": 85,
+      "n": 1.492,
+      "loss": 0.0003,
+      "fresnel": true
+    },
+    {
+      "type": "screen",
+      "name": "出光面",
+      "on": true,
+      "x": 0,
+      "y": 0,
+      "z": 89,
+      "rx": 0,
+      "ry": 0,
+      "rz": 0,
+      "w": 19,
+      "h": 19,
+      "nx": 61,
+      "ny": 61
+    }
+  ]
+}
